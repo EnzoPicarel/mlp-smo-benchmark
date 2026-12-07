@@ -94,6 +94,18 @@ through a point on that line therefore extends to infinity in at least
 one direction. The same argument applies to the negative region, ruling
 out a bounded inner class region for ideal concentric rings.
 
+Inspect hidden-unit lines, quadratic boundaries, rings capacity, and the
+effect of adding eight irrelevant features:
+
+```sh
+python main.py interpret --output runs/interpretation
+```
+
+The interpretation report includes the quadratic coefficients and the
+test results with and without extra features. The zero-noise slice holds
+those features at their training means. The histograms show scores for
+the actual held-out examples.
+
 Choose a fresh output directory for each run.
 
 ## 📊 Results
