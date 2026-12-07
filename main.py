@@ -11,7 +11,7 @@ from mlp import forward, mlp_train
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["quick", "training-study", "compare"])
+    parser.add_argument("mode", choices=["quick", "training-study", "compare", "hidden-space"])
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--output", type=Path)
@@ -25,6 +25,11 @@ def main():
         from comparison import run_comparison
 
         run_comparison(args.seed, args.data_dir, args.output or Path("runs/comparison"))
+        return
+    if args.mode == "hidden-space":
+        from hidden_space import run_hidden_space
+
+        run_hidden_space(args.seed, args.data_dir, args.output or Path("runs/hidden-space"))
         return
     for name in ("xor", "rings"):
         splits = (csv_splits(args.data_dir, name, args.seed) if args.data_dir

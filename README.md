@@ -78,6 +78,22 @@ accuracy, confusion matrices, training time, and model sizes. Add
 `--data-dir` to run on local CSVs, including train/test
 `iris_setosa_versicolor` files.
 
+Plot the three learned sigmoid activations for rings and the output
+unit's separating plane:
+
+```sh
+python main.py hidden-space --output runs/hidden-space
+```
+
+The plane is linear in the hidden activations. The MLP learns the feature
+map from the labels, while the degree-two SVM uses a fixed map of linear
+and quadratic monomials and learns the separator. With two sigmoid units
+in two-dimensional input space, a line along which one activation stays
+fixed makes the output logit monotone along that line. A positive region
+through a point on that line therefore extends to infinity in at least
+one direction. The same argument applies to the negative region, ruling
+out a bounded inner class region for ideal concentric rings.
+
 Choose a fresh output directory for each run.
 
 ## 📊 Results
