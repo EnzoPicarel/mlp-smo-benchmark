@@ -38,8 +38,9 @@ overlapping dataset provides a comparison of early stopping and soft margins.
 
 ## 🚀 Getting Started
 
-The CPU quick run generates XOR and rings data locally and reports the
-train, validation, and test split sizes.
+The CPU quick run generates XOR and rings data locally, trains an MLP on
+each dataset, and reports split sizes, final training loss, and test
+accuracy. Use `--seed` to repeat it with a different seed.
 
 ```sh
 git clone https://github.com/EnzoPicarel/mlp-smo-benchmark.git
@@ -62,8 +63,11 @@ figure. Document the split, seed count, and units used in the table. -->
 
 ## 🧪 Tests
 
-<!-- Add the verified command for the forward pass, single update, finite
-differences, and split checks. -->
+Run the one-step, finite-difference, and deterministic training checks:
+
+```sh
+python -m unittest discover -s tests -v
+```
 
 ## 👥 Author
 
