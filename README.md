@@ -17,7 +17,7 @@
 
 ## 🔍 About The Project
 
-This benchmark is designed to compare a multilayer perceptron with linear and
+This benchmark compares a multilayer perceptron with linear and
 polynomial support vector machines on binary classification problems. XOR and
 concentric rings make the differences in decision boundaries visible. An
 overlapping dataset provides a comparison of early stopping and soft margins.
@@ -34,11 +34,21 @@ overlapping dataset provides a comparison of early stopping and soft margins.
 - **SVM training** uses sequential minimal optimization (SMO) for hard-margin comparisons and records convergence.
 - **Evaluation** measures test accuracy, training time, model size, and variability across seeds.
 
-<!-- Add a file tree after the entry points and output directories are implemented. -->
+```text
+├── main.py                  # Command-line entry point
+├── datasets.py              # Generated data, CSV inputs, splits, and scaling
+├── mlp.py, svm.py           # Model training and inference
+├── training_study.py        # Capacity across seeds and early stopping
+├── comparison.py            # Shared-grid plots and test metrics
+├── hidden_space.py          # Three-dimensional hidden activations
+├── interpretation.py        # Extrapolation and irrelevant-feature experiments
+├── figures/                 # Representative generated-data figure
+└── tests/                   # Backpropagation and SMO checks
+```
 
 ## 🚀 Getting Started
 
-The CPU quick run generates XOR and rings data locally, trains an MLP on
+The documented runs were verified with Python 3.12. The CPU quick run generates XOR and rings data locally, trains an MLP on
 each dataset, and reports split sizes, final training loss, and test
 accuracy. Use `--seed` to repeat it with a different seed.
 
@@ -66,6 +76,7 @@ python main.py training-study --output runs/training-study
 The training study writes XOR learning curves, a validation-loss plot, and a
 JSON report with test confusion matrices. For the local CSV version, supply
 the XOR data and an unsplit `iris_versicolor_virginica.csv` via `--data-dir`.
+
 Compare the MLP with linear and polynomial hard-margin SVMs, and with a
 soft-margin polynomial SVM on overlapping data:
 
@@ -110,12 +121,29 @@ Choose a fresh output directory for each run.
 
 ## 📊 Results
 
-<!-- Add a measured comparison table and a representative decision-surface
-figure. Document the split, seed count, and units used in the table. -->
+| Generated dataset | MLP test accuracy (mean ± SD) | Linear hard-margin SMO | Quadratic SMO |
+| --- | ---: | ---: | ---: |
+| XOR | 100.0% ± 0.0 pp | 42.5% (unconverged) | 100.0% (hard margin) |
+| Rings | 100.0% ± 0.0 pp | 45.0% (unconverged) | 100.0% (hard margin) |
+| Overlapping clusters | 73.0% ± 1.0 pp | — | 72.5% (soft margin, C = 1) |
+
+Each row uses 120 training, 40 validation, and 40 test examples generated
+with data seed 42. The MLP standard deviation is in percentage points
+across initialization and shuffle seeds 42–46 on the same split. The linear
+hard-margin solver reached the 5,000-update cap on XOR and rings. Its
+reported accuracy describes the last iterate.
+
+![Decision surfaces on generated rings for an MLP, linear SMO, and quadratic SMO](figures/rings-surfaces.png)
+
+The MLP and quadratic SVM form closed boundaries around the inner ring.
+Contours show the MLP threshold of 0.5 and the SVM boundaries at zero.
+Dashed SVM contours mark decision values of ±1. Circles indicate support
+vectors for the converged model and nonzero dual coefficients for the
+unconverged iterate.
 
 ## 🧪 Tests
 
-Run the one-step, finite-difference, and deterministic training checks:
+Run the backpropagation, deterministic training, and SMO convergence checks:
 
 ```sh
 python -m unittest discover -s tests -v
