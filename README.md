@@ -53,8 +53,11 @@ python main.py quick
 
 ## ⚡ Execution
 
-<!-- Add verified commands for the full benchmark, optional local CSV inputs,
-and figure generation. Document seed and output-directory options. -->
+Pass `--data-dir /path/to/csvs` to the quick run to use local XOR and rings
+data. Provide `xor_train.csv` and `xor_test.csv`, and the corresponding
+`rings` files, to preserve an existing split. A single `xor.csv` or
+`rings.csv` instead uses a seeded stratified split. Each CSV has a header
+with numeric feature columns followed by `y` (−1 or 1).
 
 ## 📊 Results
 

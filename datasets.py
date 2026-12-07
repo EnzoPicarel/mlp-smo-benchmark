@@ -45,3 +45,35 @@ def generated_splits(name, seed):
     indices = stratified_indices(labels, seed + 1)
     transformed = standardize(*(features[index] for index in indices))
     return tuple((x, labels[index]) for x, index in zip(transformed, indices))
+
+
+def load_csv(path):
+    """Read numeric features followed by a binary y column."""
+    with open(path, encoding="utf-8") as source:
+        header = source.readline().strip().split(",")
+        if len(header) < 2 or header[-1] != "y":
+            raise ValueError(f"{path}: expected feature columns followed by y")
+        data = np.loadtxt(source, delimiter=",", ndmin=2)
+    if data.shape[1] != len(header) or not np.isfinite(data).all():
+        raise ValueError(f"{path}: invalid numeric data or column count")
+    if not np.isin(data[:, -1], [-1, 1]).all():
+        raise ValueError(f"{path}: labels must be -1 or 1")
+    return data[:, :-1], data[:, -1].astype(int)
+
+
+def scale_partitions(*partitions):
+    features = standardize(*(x for x, _ in partitions))
+    return tuple((x, y) for x, (_, y) in zip(features, partitions))
+
+
+def csv_splits(directory, name, seed):
+    """Preserve supplied train/test files or split a single unsplit CSV."""
+    unsplit = directory / f"{name}.csv"
+    if unsplit.exists():
+        features, labels = load_csv(unsplit)
+        indices = stratified_indices(labels, seed)
+        return scale_partitions(*((features[i], labels[i]) for i in indices))
+    return scale_partitions(
+        load_csv(directory / f"{name}_train.csv"),
+        load_csv(directory / f"{name}_test.csv"),
+    )
