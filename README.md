@@ -38,8 +38,17 @@ overlapping dataset provides a comparison of early stopping and soft margins.
 
 ## 🚀 Getting Started
 
-The planned CPU quick run uses generated data and requires no dataset downloads.
-Setup and quick-run commands will be added once the entry point is verified.
+The CPU quick run generates XOR and rings data locally and reports the
+train, validation, and test split sizes.
+
+```sh
+git clone https://github.com/EnzoPicarel/mlp-smo-benchmark.git
+cd mlp-smo-benchmark
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py quick
+```
 
 ## ⚡ Execution
 
