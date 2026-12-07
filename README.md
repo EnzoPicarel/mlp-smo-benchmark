@@ -66,6 +66,18 @@ python main.py training-study --output runs/training-study
 The training study writes XOR learning curves, a validation-loss plot, and a
 JSON report with test confusion matrices. For the local CSV version, supply
 the XOR data and an unsplit `iris_versicolor_virginica.csv` via `--data-dir`.
+Compare the MLP with linear and polynomial hard-margin SVMs, and with a
+soft-margin polynomial SVM on overlapping data:
+
+```sh
+python main.py compare --output runs/comparison
+```
+
+The comparison writes decision-surface figures and a JSON report with
+accuracy, confusion matrices, training time, and model sizes. Add
+`--data-dir` to run on local CSVs, including train/test
+`iris_setosa_versicolor` files.
+
 Choose a fresh output directory for each run.
 
 ## 📊 Results
