@@ -1,0 +1,61 @@
+<div align="center">
+  <h3>MLP vs. SMO Benchmark</h3>
+
+  <p>
+    A comparison of <strong>NumPy backpropagation</strong> and
+    <strong>kernel SVMs</strong> through decision surfaces and repeatable experiments.
+    <br />
+    <a href="#-getting-started"><strong>Quick Start »</strong></a>
+  </p>
+
+  <p>
+    <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat&amp;logo=python&amp;logoColor=white">
+    <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=flat&amp;logo=numpy&amp;logoColor=white">
+    <img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-087F8C?style=flat">
+  </p>
+</div>
+
+## 🔍 About The Project
+
+This benchmark is designed to compare a multilayer perceptron with linear and
+polynomial support vector machines on binary classification problems. XOR and
+concentric rings make the differences in decision boundaries visible. An
+overlapping dataset provides a comparison of early stopping and soft margins.
+
+## 🛠 Built With
+
+- **Python and NumPy** for model training and evaluation.
+- **Matplotlib** for decision surfaces and learning curves.
+
+## 📐 Architecture
+
+- **Data preparation** uses fixed seeds and training-set scaling shared across models.
+- **MLP training** uses sigmoid units and stochastic backpropagation with momentum.
+- **SVM training** uses sequential minimal optimization (SMO) for hard-margin comparisons and records convergence.
+- **Evaluation** measures test accuracy, training time, model size, and variability across seeds.
+
+<!-- Add a file tree after the entry points and output directories are implemented. -->
+
+## 🚀 Getting Started
+
+The planned CPU quick run uses generated data and requires no dataset downloads.
+Setup and quick-run commands will be added once the entry point is verified.
+
+## ⚡ Execution
+
+<!-- Add verified commands for the full benchmark, optional local CSV inputs,
+and figure generation. Document seed and output-directory options. -->
+
+## 📊 Results
+
+<!-- Add a measured comparison table and a representative decision-surface
+figure. Document the split, seed count, and units used in the table. -->
+
+## 🧪 Tests
+
+<!-- Add the verified command for the forward pass, single update, finite
+differences, and split checks. -->
+
+## 👥 Author
+
+- **Enzo Picarel**
