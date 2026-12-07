@@ -16,6 +16,10 @@ def generated_data(name, seed, per_class=100):
         radius = np.where(labels == -1, 0.55, 1.25)
         radius += rng.uniform(-0.12, 0.12, len(labels))
         return radius[:, None] * np.column_stack((np.cos(angles), np.sin(angles))), labels
+    if name == "overlap":
+        features = rng.normal(size=(len(labels), 2))
+        features[:, 0] += 0.65 * labels
+        return features, labels
     raise ValueError(f"Unknown generated dataset: {name}")
 
 

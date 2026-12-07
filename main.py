@@ -11,10 +11,16 @@ from mlp import forward, mlp_train
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["quick"])
+    parser.add_argument("mode", choices=["quick", "training-study"])
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--data-dir", type=Path)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.mode == "training-study":
+        from training_study import run_training_study
+
+        run_training_study(args.seed, args.data_dir, args.output or Path("runs/training-study"))
+        return
     for name in ("xor", "rings"):
         splits = (csv_splits(args.data_dir, name, args.seed) if args.data_dir
                   else generated_splits(name, args.seed))

@@ -25,7 +25,7 @@ def gradients(features, target, weights):
     )
 
 
-def mlp_train(X, y, H, eta, alpha, epochs, seed):
+def mlp_train(X, y, H, eta, alpha, epochs, seed, *, observe=None):
     """Return bias-first weights and the mean training loss after each epoch."""
     rng = np.random.default_rng(seed)
     weights = (rng.uniform(-0.5, 0.5, (H, X.shape[1] + 1)),
@@ -43,4 +43,6 @@ def mlp_train(X, y, H, eta, alpha, epochs, seed):
                 weight += step
         _, output = forward(X, weights)
         history[epoch] = np.mean(0.5 * (output - targets) ** 2)
+        if observe is not None:
+            observe(epoch + 1, weights)
     return weights, history

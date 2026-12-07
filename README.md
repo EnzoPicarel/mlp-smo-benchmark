@@ -59,6 +59,15 @@ data. Provide `xor_train.csv` and `xor_test.csv`, and the corresponding
 `rings.csv` instead uses a seeded stratified split. Each CSV has a header
 with numeric feature columns followed by `y` (−1 or 1).
 
+```sh
+python main.py training-study --output runs/training-study
+```
+
+The training study writes XOR learning curves, a validation-loss plot, and a
+JSON report with test confusion matrices. For the local CSV version, supply
+the XOR data and an unsplit `iris_versicolor_virginica.csv` via `--data-dir`.
+Choose a fresh output directory for each run.
+
 ## 📊 Results
 
 <!-- Add a measured comparison table and a representative decision-surface
